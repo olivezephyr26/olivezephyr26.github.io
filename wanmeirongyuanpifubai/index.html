@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>完美容院皮肤白嫩_皮肤白嫩管理_肌肤焕亮护理</title>
+<meta name="description" content="完美容院皮肤白嫩专注肌肤焕亮与白嫩管理，提供面部护理、补水舒缓、屏障修护与居家养护建议，让肌肤透亮细腻、白嫩有光泽。">
+<meta name="keywords" content="完美容院皮肤白嫩,皮肤白嫩管理,肌肤焕亮护理,面部护理,屏障修护">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --lav:#6c5ce7;
+  --lav-deep:#4b3fc4;
+  --mint:#00b894;
+  --mint-soft:#e6f7f2;
+  --ink:#1f2240;
+  --ink-soft:#4a4e69;
+  --line:#e4e6f2;
+  --bg:#f7f8fd;
+  --card:#ffffff;
+  --shadow:0 10px 30px rgba(76,63,196,.10);
+  --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+.wrap{width:min(1160px,92vw);margin:0 auto}
+
+/* 顶部导航 */
+header.site{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.12rem;letter-spacing:.5px}
+.logo .dot{
+  width:30px;height:30px;border-radius:50%;
+  background:radial-gradient(circle at 32% 30%,#a29bfe,#6c5ce7 62%,#4b3fc4);
+  box-shadow:0 4px 12px rgba(108,92,231,.45);
+  flex:none;
+}
+.logo span{color:var(--lav-deep)}
+nav.links{display:flex;gap:.35rem;align-items:center}
+nav.links a{
+  padding:.45rem .8rem;border-radius:999px;font-size:.94rem;color:var(--ink-soft);
+  transition:background .2s,color .2s;
+}
+nav.links a:hover,nav.links a:focus-visible{background:var(--mint-soft);color:var(--lav-deep);outline:none}
+.toggle{
+  display:none;border:1px solid var(--line);background:#fff;border-radius:12px;
+  width:44px;height:40px;cursor:pointer;color:var(--lav-deep);font-size:1.2rem;
+}
+.toggle:focus-visible{outline:2px solid var(--lav);outline-offset:2px}
+
+/* 首屏 */
+.hero{
+  padding:3.6rem 0 3rem;
+  background:
+    radial-gradient(900px 380px at 85% 0%,rgba(0,184,148,.16),transparent 62%),
+    radial-gradient(700px 420px at 8% 10%,rgba(108,92,231,.18),transparent 60%),
+    linear-gradient(180deg,#fbfbff,#f4f6fd);
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.6rem;align-items:center}
+.badge{
+  display:inline-flex;align-items:center;gap:.45rem;
+  background:#fff;border:1px solid var(--line);color:var(--lav-deep);
+  padding:.32rem .85rem;border-radius:999px;font-size:.82rem;font-weight:600;
+  box-shadow:0 4px 14px rgba(76,63,196,.08);
+}
+h1{
+  font-size:clamp(1.75rem,3.4vw,2.7rem);
+  line-height:1.32;margin:1rem 0 .9rem;letter-spacing:.5px;
+}
+h1 em{font-style:normal;color:var(--lav-deep)}
+.hero p.lead{color:var(--ink-soft);font-size:1.02rem;max-width:38em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  padding:.78rem 1.5rem;border-radius:999px;font-weight:700;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn:focus-visible{outline:2px solid var(--lav);outline-offset:3px}
+.btn-main{background:linear-gradient(135deg,var(--lav),var(--lav-deep));color:#fff;box-shadow:0 10px 24px rgba(76,63,196,.32)}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(76,63,196,.38)}
+.btn-ghost{background:#fff;color:var(--lav-deep);border-color:var(--line)}
+.btn-ghost:hover{background:var(--mint-soft);transform:translateY(-2px)}
+.hero-figure{position:relative;border-radius:26px;overflow:hidden;box-shadow:0 24px 60px rgba(31,34,64,.18)}
+.hero-figure img{aspect-ratio:4/3.2;object-fit:cover;width:100%}
+.hero-tag{
+  position:absolute;left:16px;bottom:16px;background:rgba(255,255,255,.94);
+  border-radius:14px;padding:.55rem .9rem;font-size:.82rem;font-weight:700;color:var(--lav-deep);
+  box-shadow:0 8px 20px rgba(31,34,64,.16);
+}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.6rem}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.05rem 1.15rem;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:1.5rem;color:var(--lav-deep);line-height:1.3}
+.stat span{font-size:.85rem;color:var(--ink-soft)}
+
+/* 通用 section */
+section{padding:3.4rem 0}
+.sec-head{max-width:44em;margin-bottom:2rem}
+.sec-head .kicker{color:var(--mint);font-weight:800;font-size:.85rem;letter-spacing:2px}
+.sec-head h2{font-size:clamp(1.4rem,2.5vw,1.95rem);margin:.35rem 0 .6rem;line-height:1.4}
+.sec-head p{color:var(--ink-soft);font-size:.98rem}
+
+/* 服务卡片 */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem;box-shadow:var(--shadow);
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(76,63,196,.16);border-color:#cec9f7}
+.card .ico{
+  width:48px;height:48px;border-radius:14px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#efecff,#e6f7f2);font-size:1.35rem;margin-bottom:.9rem;
+}
+.card h3{font-size:1.08rem;margin-bottom:.45rem}
+.card p{font-size:.92rem;color:var(--ink-soft)}
+
+/* 流程 */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;counter-reset:s}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;position:relative;box-shadow:var(--shadow)}
+.step::before{
+  counter-increment:s;content:"0" counter(s);
+  font-weight:800;color:#cfcaF7;font-size:1.6rem;display:block;line-height:1;margin-bottom:.5rem;
+}
+.step h3{font-size:1rem;margin-bottom:.35rem}
+.step p{font-size:.9rem;color:var(--ink-soft)}
+
+/* 案例 图文 */
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.case{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  box-shadow:var(--shadow);transition:transform .22s,box-shadow .22s;
+}
+.case:hover{transform:translateY(-6px);box-shadow:0 20px 44px rgba(31,34,64,.16)}
+.case img{aspect-ratio:16/11;object-fit:cover;width:100%}
+.case-body{padding:1.1rem 1.2rem 1.35rem}
+.case-body h3{font-size:1.02rem;margin-bottom:.35rem}
+.case-body p{font-size:.9rem;color:var(--ink-soft)}
+.case-tags{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.75rem}
+.tag{background:var(--mint-soft);color:#0a7a63;font-size:.76rem;font-weight:700;padding:.18rem .6rem;border-radius:999px}
+
+/* 知识筛选 */
+.filters{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.5rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  padding:.45rem 1rem;border-radius:999px;font-size:.88rem;cursor:pointer;
+  transition:background .18s,color .18s,border-color .18s;
+}
+.chip:hover{background:var(--mint-soft);border-color:#b9ecdf}
+.chip[aria-pressed="true"]{background:linear-gradient(135deg,var(--lav),var(--lav-deep));color:#fff;border-color:transparent}
+.chip:focus-visible{outline:2px solid var(--lav);outline-offset:2px}
+.notes{display:grid;grid-template-columns:repeat(2,1fr);gap:1.1rem}
+.note{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem 1.35rem;
+  box-shadow:var(--shadow);transition:border-color .2s,transform .2s;
+}
+.note:hover{border-color:#cec9f7;transform:translateY(-3px)}
+.note h3{font-size:1rem;margin-bottom:.4rem}
+.note p{font-size:.9rem;color:var(--ink-soft)}
+.note .meta{font-size:.76rem;color:#8a8fa8;margin-top:.6rem}
+.empty{grid-column:1/-1;text-align:center;color:var(--ink-soft);padding:2rem;font-size:.95rem}
+
+/* 问答 */
+.faq{max-width:52em;margin:0 auto}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:.75rem;overflow:hidden}
+.faq-item button{
+  width:100%;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  background:none;border:0;padding:1rem 1.2rem;font-size:.98rem;font-weight:700;color:var(--ink);
+  cursor:pointer;text-align:left;
+}
+.faq-item button:focus-visible{outline:2px solid var(--lav);outline-offset:-2px}
+.faq-item button .sign{color:var(--lav);font-size:1.15rem;transition:transform .22s}
+.faq-item[open] button .sign{transform:rotate(45deg)}
+.faq-item .ans{padding:0 1.2rem 1.1rem;color:var(--ink-soft);font-size:.92rem;display:none}
+.faq-item[open] .ans{display:block}
+
+/* 互动区 */
+.engage{
+  background:linear-gradient(135deg,#4b3fc4,#6c5ce7 55%,#00b894 150%);
+  border-radius:26px;padding:2.4rem 1.6rem;color:#fff;text-align:center;
+  box-shadow:0 24px 50px rgba(76,63,196,.32);
+}
+.engage h2{font-size:clamp(1.35rem,2.4vw,1.8rem);margin-bottom:.6rem}
+.engage p{color:#e7e4ff;font-size:.95rem;max-width:40em;margin:0 auto 1.5rem}
+.e-btns{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center}
+.e-btn{
+  display:inline-flex;align-items:center;gap:.45rem;background:rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.4);color:#fff;padding:.62rem 1.2rem;border-radius:999px;
+  font-weight:700;font-size:.9rem;cursor:pointer;transition:background .2s,transform .2s;
+}
+.e-btn:hover{background:rgba(255,255,255,.26);transform:translateY(-2px)}
+.e-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.e-btn.on{background:#fff;color:var(--lav-deep);border-color:#fff}
+
+/* 页脚 */
+footer.site{background:#1f2240;color:#c9cce2;padding:3rem 0 1.6rem;margin-top:3rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem}
+footer.site h3{color:#fff;font-size:1rem;margin-bottom:.8rem}
+footer.site p,footer.site li{font-size:.88rem;color:#a9adc9;line-height:1.9}
+footer.site a:hover{color:#fff}
+.foot-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1.2rem;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.8rem;color:#8a8fb0;
+}
+
+/* Toast */
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);
+  background:#1f2240;color:#fff;padding:.7rem 1.3rem;border-radius:999px;font-size:.88rem;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:99;box-shadow:0 12px 30px rgba(0,0,0,.25);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* 回顶 */
+.top-btn{
+  position:fixed;right:20px;bottom:22px;width:46px;height:46px;border-radius:50%;
+  background:var(--lav-deep);color:#fff;border:0;font-size:1.1rem;cursor:pointer;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:80;
+  box-shadow:0 10px 24px rgba(76,63,196,.4);
+}
+.top-btn.show{opacity:1;pointer-events:auto}
+.top-btn:hover{transform:translateY(-3px)}
+
+@media (max-width:1024px){
+  .grid-3,.cases{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .hero-grid{grid-template-columns:1fr;gap:2rem}
+  .hero-figure img{aspect-ratio:16/10}
+}
+@media (max-width:768px){
+  .toggle{display:inline-grid;place-items:center}
+  nav.links{
+    position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;
+    background:#fff;border-bottom:1px solid var(--line);padding:.6rem 1rem 1rem;gap:.15rem;
+    display:none;box-shadow:0 16px 30px rgba(31,34,64,.08);
+  }
+  nav.links.open{display:flex}
+  nav.links a{padding:.7rem .9rem}
+  .grid-3,.cases,.notes,.steps{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr;gap:.7rem}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  section{padding:2.4rem 0}
+  .hero{padding:2.4rem 0 2rem}
+}
+@media (max-width:480px){
+  .foot-grid{grid-template-columns:1fr}
+  .hero-actions .btn{width:100%}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="完美容院皮肤白嫩 首页">
+      <span class="dot" aria-hidden="true"></span>完美容院<span>皮肤白嫩</span>
+    </a>
+    <button class="toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="展开导航">☰</button>
+    <nav class="links" id="navLinks" aria-label="主导航">
+      <a href="#services">白嫩项目</a>
+      <a href="#flow">护理流程</a>
+      <a href="#cases">焕亮案例</a>
+      <a href="#notes">养护知识</a>
+      <a href="#faq">常见问答</a>
+      <a href="#contact">预约到店</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 首屏 -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge">✦ 专注肌肤白嫩与透亮管理</span>
+        <h1>完美容院皮肤白嫩，让<em>透亮细腻</em>成为日常状态</h1>
+        <p class="lead">完美容院皮肤白嫩以面部肌肤焕亮为核心，围绕清洁、补水、舒缓与屏障修护建立完整护理节奏。我们相信白嫩不是一时的表面光泽，而是角质层水分充足、肤色匀净、触感柔润长期累积的结果。</p>
+        <div class="hero-actions">
+          <a class="btn btn-main" href="#contact">预约白嫩体验</a>
+          <a class="btn btn-ghost" href="#services">查看项目详情</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>18+</b><span>年面部护理经验沉淀</span></div>
+          <div class="stat"><b>1对1</b><span>肌肤状态建档与跟踪</span></div>
+          <div class="stat"><b>3步</b><span>白嫩护理方案定制法</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1100&q=70" alt="完美容院皮肤白嫩护理中的面部舒缓场景" loading="eager">
+        <figcaption class="hero-tag">温和护理 · 白嫩透亮</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <!-- 服务项目 -->
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">WHITENING CARE</div>
+        <h2>围绕皮肤白嫩的四类核心护理</h2>
+        <p>白嫩管理需要分层推进：先让肌肤稳定，再谈肤色与光泽。完美容院皮肤白嫩把项目拆成可感知、可延续的步骤，适合不同肤质在不同季节做选择。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="ico" aria-hidden="true">💧</div>
+          <h3>深层补水焕亮</h3>
+          <p>以分层补水思路改善干燥暗沉，让角质层含水量回升，面部看起来更通透。适合换季紧绷、上妆卡粉、肤色发灰的肌肤状态，护理后触感柔润。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">🌿</div>
+          <h3>舒缓净澈调理</h3>
+          <p>针对易泛红、毛孔处粗糙的肌肤，先做温和清洁与舒缓，再逐步导入养分。调理阶段强调节奏，避免过度护理带来的负担，帮助肤色趋于匀净。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">✨</div>
+          <h3>屏障修护白嫩</h3>
+          <p>屏障稳定是白嫩的基础。通过脂质补充与安抚护理，让肌肤自己留住水分，减少因干燥引起的暗沉与细纹视觉感，呈现自然柔光状态。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">🌸</div>
+          <h3>眼周柔光护理</h3>
+          <p>眼周肌肤薄，容易显疲惫。以轻柔手法配合润泽产品，改善眼周干燥紧绷感，让面部整体气色更明亮，是皮肤白嫩护理中的细节补充。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">🧴</div>
+          <h3>居家养护建议</h3>
+          <p>护理之外，居家习惯决定白嫩能维持多久。我们提供清洁、防晒、作息与产品搭配建议，帮助把到店护理的效果延伸到日常每一天。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">📋</div>
+          <h3>肤况建档跟踪</h3>
+          <p>首次到店记录肤质、敏感程度与生活习惯，护理后回访感受。用连续记录观察变化，让完美容院皮肤白嫩方案更贴合个体节奏。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 流程 -->
+  <section id="flow" style="background:linear-gradient(180deg,#f2f4fd,#f9fafe)">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">CARE FLOW</div>
+        <h2>一次完整的白嫩护理，是怎样进行的</h2>
+        <p>白嫩不是堆叠步骤，而是把每一步做到位。下面四个环节构成完美容院皮肤白嫩的常规护理路径，具体顺序会依肤况做微调。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>肤况沟通</h3>
+          <p>了解近期作息、护肤习惯与敏感史，观察面部光泽与纹理，确定当次护理的重点与力度。</p>
+        </article>
+        <article class="step">
+          <h3>温和净澈</h3>
+          <p>以适配肤质的清洁方式去除表面污垢与多余油脂，为后续养分吸收创造清爽、平稳的起点。</p>
+        </article>
+        <article class="step">
+          <h3>导入润养</h3>
+          <p>通过轻柔手法与润泽产品，帮助肌肤补充水分与滋养成分，改善干燥带来的暗沉观感。</p>
+        </article>
+        <article class="step">
+          <h3>安抚与记录</h3>
+          <p>结束前做舒缓收尾，记录本次肤况与反应，并给出下一次护理间隔与居家养护建议。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 案例 -->
+  <section id="cases">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">CASE NOTES</div>
+        <h2>真实肤况档案中的白嫩变化方向</h2>
+        <p>以下为护理方向的记录整理，侧重呈现肤感与视觉变化的过程，帮助理解皮肤白嫩管理需要耐心与连续配合。</p>
+      </div>
+      <div class="cases">
+        <article class="case">
+          <img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=800&q=70" alt="面部补水护理后的柔润肤感记录" loading="lazy">
+          <div class="case-body">
+            <h3>干燥暗沉型 · 补水先行</h3>
+            <p>换季后紧绷感明显，面部光泽偏弱。以补水与舒缓为主，连续护理后触感柔软度提升，上妆更服帖。</p>
+            <div class="case-tags"><span class="tag">补水</span><span class="tag">柔润</span></div>
+          </div>
+        </article>
+        <article class="case">
+          <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=800&q=70" alt="温和舒缓面部护理过程的近景" loading="lazy">
+          <div class="case-body">
+            <h3>易泛红型 · 稳定优先</h3>
+            <p>面部易受环境影响泛红。护理降低强度、拉长间隔，先建立稳定状态，再逐步引入焕亮环节。</p>
+            <div class="case-tags"><span class="tag">舒缓</span><span class="tag">稳定</span></div>
+          </div>
+        </article>
+        <article class="case">
+          <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=800&q=70" alt="面部润养护理中产品涂抹的细节" loading="lazy">
+          <div class="case-body">
+            <h3>肤色不均型 · 匀净渐进</h3>
+            <p>额头与面颊色差明显。通过清洁、润养与日常防晒配合，肤色观感逐步趋于均匀，面部更显干净。</p>
+            <div class="case-tags"><span class="tag">匀净</span><span class="tag">防晒</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 知识 -->
+  <section id="notes" style="background:linear-gradient(180deg,#f9fafe,#f2f4fd)">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">SKIN NOTES</div>
+        <h2>皮肤白嫩养护知识库</h2>
+        <p>点击标签筛选你关心的话题，了解白嫩管理中的清洁、保湿、防晒与生活细节。</p>
+      </div>
+      <div class="filters" role="group" aria-label="知识标签筛选">
+        <button class="chip" data-cat="all" aria-pressed="true">全部</button>
+        <button class="chip" data-cat="clean" aria-pressed="false">清洁</button>
+        <button class="chip" data-cat="moist" aria-pressed="false">保湿</button>
+        <button class="chip" data-cat="sun" aria-pressed="false">防晒</button>
+        <button class="chip" data-cat="life" aria-pressed="false">生活</button>
+      </div>
+      <div class="notes" id="noteList">
+        <article class="note" data-cat="clean">
+          <h3>清洁到位，是白嫩的第一步</h3>
+          <p>清洁并非越强越好。水温接近体温、手法轻柔、避免反复摩擦，能减少肌肤紧绷。晚间认真卸除防晒与彩妆，白天以清水或温和洁面即可。</p>
+          <div class="meta">清洁 · 阅读约 2 分钟</div>
+        </article>
+        <article class="note" data-cat="moist">
+          <h3>补水之后，还要留住水</h3>
+          <p>喷雾、面膜能带来短暂水润，但真正决定白嫩质感的是角质层锁水能力。补水后及时使用乳液或面霜，形成薄薄的保护层，肤感会更细腻。</p>
+          <div class="meta">保湿 · 阅读约 3 分钟</div>
+        </article>
+        <article class="note" data-cat="sun">
+          <h3>防晒是白嫩管理的长期课题</h3>
+          <p>紫外线会加重肤色不均与干燥感。日常通勤可选择肤感轻薄的防晒产品，户外活动注意补涂，配合帽子与遮阳伞，减少肌肤压力。</p>
+          <div class="meta">防晒 · 阅读约 2 分钟</div>
+        </article>
+        <article class="note" data-cat="life">
+          <h3>作息与饮水，写在脸上的习惯</h3>
+          <p>熬夜后肤色容易发灰，饮水不足也会让肌肤显得干瘪。规律睡眠、适量饮水与均衡饮食，是皮肤白嫩护理之外最朴素的支撑。</p>
+          <div class="meta">生活 · 阅读约 2 分钟</div>
+        </article>
+        <article class="note" data-cat="moist">
+          <h3>换季时的白嫩护理节奏</h3>
+          <p>气温与湿度变化会让肌肤短暂失衡。此时可以减少高刺激步骤，增加舒缓与润泽环节，等状态稳定后再恢复常规白嫩管理。</p>
+          <div class="meta">保湿 · 阅读约 2 分钟</div>
+        </article>
+        <article class="note" data-cat="clean">
+          <h3>去角质的频率，因人而异</h3>
+          <p>油性肌肤可适度定期做温和清洁，干性与敏感肌则应拉长间隔。过度去角质会让肌肤更易干燥，反而不利于白嫩观感。</p>
+          <div class="meta">清洁 · 阅读约 2 分钟</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 问答 -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head" style="text-align:center;margin-left:auto;margin-right:auto">
+        <div class="kicker">QUESTIONS</div>
+        <h2>关于完美容院皮肤白嫩的常见问答</h2>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button type="button" aria-expanded="false">白嫩护理多久做一次比较合适？<span class="sign" aria-hidden="true">＋</span></button>
+          <div class="ans">常规情况下建议每次护理间隔两到四周，具体依肤况与季节调整。干燥或敏感状态会适当拉长间隔，先保证肌肤稳定再谈焕亮节奏。</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" aria-expanded="false">敏感肌可以做皮肤白嫩护理吗？<span class="sign" aria-hidden="true">＋</span></button>
+          <div class="ans">可以，但需要先评估。敏感肌通常以舒缓、保湿和屏障修护为主，降低手法强度与产品复杂度，等状态平稳后再逐步加入焕亮环节。</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" aria-expanded="false">护理后需要特别注意什么？<span class="sign" aria-hidden="true">＋</span></button>
+          <div class="ans">当天避免过热环境与强烈摩擦，做好基础保湿与防晒。若出现轻微紧绷，可减少当晚复杂护肤步骤，让肌肤安静休息，第二天通常会缓解。</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" aria-expanded="false">居家护肤要如何配合？<span class="sign" aria-hidden="true">＋</span></button>
+          <div class="ans">把清洁、保湿、防晒三件事做扎实，比频繁更换产品更有效。到店护理后按建议延续使用适合的产品，并记录肤感变化，便于下次调整方案。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 互动 -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="engage">
+        <h2>把白嫩护理提上日程</h2>
+        <p>留下你的关注，或把这份白嫩养护指南分享给朋友。完美容院皮肤白嫩会持续更新肤况档案与季节护理建议。</p>
+        <div class="e-btns">
+          <button class="e-btn" id="likeBtn" aria-pressed="false">♡ 喜欢 <span id="likeNum">328</span></button>
+          <button class="e-btn" id="favBtn" aria-pressed="false">☆ 收藏</button>
+          <button class="e-btn" id="copyBtn">🔗 复制链接</button>
+          <button class="e-btn" id="shareBtn">↗ 分享提示</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>完美容院皮肤白嫩</h3>
+        <p>专注面部肌肤白嫩与透亮管理，以温和护理与连续跟踪，陪伴肌肤回到柔润、匀净、有光泽的状态。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#services">白嫩项目</a></li>
+          <li><a href="#flow">护理流程</a></li>
+          <li><a href="#cases">焕亮案例</a></li>
+          <li><a href="#notes">养护知识</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>到店信息</h3>
+        <ul>
+          <li>预约时间：10:00 - 20:00</li>
+          <li>护理建议：提前一天预约</li>
+          <li>服务内容：肤况沟通与方案定制</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 完美容院皮肤白嫩 · 本文内容用于护理知识交流</span>
+      <span>肌肤白嫩 · 温和养护 · 透亮细腻</span>
+    </div>
+  </div>
+</footer>
+
+<button class="top-btn" id="topBtn" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Brand",
+  "name":"完美容院皮肤白嫩",
+  "description":"专注肌肤白嫩与透亮管理的面部护理品牌，提供补水、舒缓、屏障修护与居家养护建议。",
+  "slogan":"让透亮细腻成为日常状态",
+  "url":"https://example.com/wanmeirongyuan-pifu-bainen",
+  "knowsAbout":["皮肤白嫩管理","肌肤焕亮护理","面部补水","屏障修护"]
+}
+</script>
+
+<script>
+(function(){
+  var toast=document.getElementById('toast');
+  var toastTimer=null;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},2200);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle=document.getElementById('navToggle');
+  var navLinks=document.getElementById('navLinks');
+  navToggle.addEventListener('click',function(){
+    var open=navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+    navToggle.textContent=open?'✕':'☰';
+  });
+  navLinks.addEventListener('click',function(e){
+    if(e.target.tagName==='A'&&window.innerWidth<=768){
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent='☰';
+    }
+  });
+
+  /* 知识标签筛选 */
+  var chips=document.querySelectorAll('.chip');
+  var notes=document.querySelectorAll('#noteList .note');
+  var noteList=document.getElementById('noteList');
+  var emptyEl=document.createElement('p');
+  emptyEl.className='empty';
+  emptyEl.textContent='该标签下暂无内容，试试其他分类。';
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.setAttribute('aria-pressed','false');});
+      chip.setAttribute('aria-pressed','true');
+      var cat=chip.getAttribute('data-cat');
+      var visible=0;
+      notes.forEach(function(n){
+        var show=(cat==='all'||n.getAttribute('data-cat')===cat);
+        n.style.display=show?'':'none';
+        if(show)visible++;
+      });
+      if(visible===0){noteList.appendChild(emptyEl);}else if(emptyEl.parentNode){emptyEl.parentNode.removeChild(emptyEl);}
+    });
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('#faqList .faq-item button').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var item=btn.parentNode;
+      var open=item.hasAttribute('open');
+      document.querySelectorAll('#faqList .faq-item').forEach(function(i){
+        i.removeAttribute('open');
+        i.querySelector('button').setAttribute('aria-expanded','false');
+      });
+      if(!open){
+        item.setAttribute('open','');
+        btn.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+
+  /* 点赞 */
+  var likeBtn=document.getElementById('likeBtn');
+  var likeNum=document.getElementById('likeNum');
+  var liked=false, base=328;
+  likeBtn.addEventListener('click',function(){
+    liked=!liked;
+    likeNum.textContent=liked?base+1:base;
+    likeBtn.classList.toggle('on',liked);
+    likeBtn.setAttribute('aria-pressed',liked?'true':'false');
+    likeBtn.firstChild.nodeValue=liked?'♥ 已喜欢 ':'♡ 喜欢 ';
+    showToast(liked?'已记录你的喜欢':'已取消喜欢');
+  });
+
+  /* 收藏 */
+  var favBtn=document.getElementById('favBtn');
+  var faved=false;
+  favBtn.addEventListener('click',function(){
+    faved=!faved;
+    favBtn.classList.toggle('on',faved);
+    favBtn.setAttribute('aria-pressed',faved?'true':'false');
+    favBtn.textContent=faved?'★ 已收藏':'☆ 收藏';
+    showToast(faved?'已加入收藏':'已取消收藏');
+  });
+
+  /* 复制链接 */
+  var copyBtn=document.getElementById('copyBtn');
+  copyBtn.addEventListener('click',function(){
+    var url=window.location.href;
+    function done(){showToast('链接已复制，可分享给朋友');}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done).catch(function(){fallback();});
+    }else{fallback();}
+    function fallback(){
+      var ta=document.createElement('textarea');
+      ta.value=url;ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');done();}catch(e){showToast('复制失败，请手动复制地址栏');}
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* 分享提示 */
+  var shareBtn=document.getElementById('shareBtn');
+  shareBtn.addEventListener('click',function(){
+    showToast('可分享至微信、微博等平台，邀请朋友一起关注白嫩护理');
+  });
+
+  /* 回到顶部 */
+  var topBtn=document.getElementById('topBtn');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>520){topBtn.classList.add('show');}else{topBtn.classList.remove('show');}
+  },{passive:true});
+  topBtn.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
